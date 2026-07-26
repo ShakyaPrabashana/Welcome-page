@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Fullstack Study</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Simple Fullstack Project</h1>
+
+  <button onclick="callBackend()">Call Backend</button>
+
+  <p id="result">Click the button</p>
+
+  <script>
+    async function callBackend() {
+      const response = await fetch("/api/hello");
+      const data = await response.json();
+      document.getElementById("result").innerText = data.message;
+    }
+  </script>
+</body>
+</html>
